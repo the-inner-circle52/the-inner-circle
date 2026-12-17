@@ -3,10 +3,9 @@
 A full React (Vite) conversion of the static site, with the new features
 requested: a glowing logo-mark "star" in the hero, an animated scroll
 progress indicator, expandable pillars, a full manifesto, an auto-rotating
-member photo carousel, clickable doctrine principles, three new team
-members with a charcoal hover state, animated filler panels, click-to-read
-modals for people/journal/pillars/doctrine, and a complete multi-column
-footer.
+member and mentor photo carousel, editable member and mentor rosters,
+clickable doctrine principles, animated filler panels, click-to-read modals
+for people/journal/pillars/doctrine, and a complete multi-column footer.
 
 ## Run it
 
@@ -36,7 +35,7 @@ client-side routes such as `/AshtheBuilder` load the React app.
 api/
   content.js               – Vercel API for shared website content
 supabase/
-  schema.sql               – shared content table and member photo storage bucket
+  schema.sql               – shared content table, mentor migration, and photo storage bucket
 src/
   App.jsx                 – composes the whole page
   ModalContext.jsx         – shared info-modal state (React context)

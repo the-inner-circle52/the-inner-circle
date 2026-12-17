@@ -40,8 +40,15 @@ export default function HomePage() {
         <Manifesto />
         <Projects />
         <Founder />
+        <People
+          contentKey="mentors"
+          id="mentors"
+          eyebrow="07 / GUIDANCE"
+          title="THE MENTORS."
+          description="Experience, perspective and guidance for the people building what comes next."
+        />
+        <People eyebrow="08 / THE CIRCLE" />
         <Doctrine />
-        <People />
         <Journal />
         <Entry />
       </main>

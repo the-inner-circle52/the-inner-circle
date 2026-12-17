@@ -30,15 +30,21 @@ function MemberCard({ m }) {
   );
 }
 
-export default function People() {
-  const [members] = useContentList('members');
+export default function People({
+  contentKey = 'members',
+  id = 'circle',
+  eyebrow = '06 / THE CIRCLE',
+  title = 'THE PEOPLE.',
+  description = 'Roles describe what people contribute, not where they sit in a committee chart.',
+}) {
+  const [members] = useContentList(contentKey);
   const [headRef, headVisible] = useReveal();
   return (
-    <section className="people-list section" id="circle">
+    <section className="people-list section" id={id}>
       <div ref={headRef} className={`section-head reveal${headVisible ? ' visible' : ''}`}>
-        <span className="eyebrow">06 / THE CIRCLE</span>
-        <h2><span className="line-mask"><span className="line-inner">THE PEOPLE.</span></span></h2>
-        <p>Roles describe what people contribute, not where they sit in a committee chart.</p>
+        <span className="eyebrow">{eyebrow}</span>
+        <h2><span className="line-mask"><span className="line-inner">{title}</span></span></h2>
+        <p>{description}</p>
       </div>
       <div className="people-grid">
         {members.map((m) => <MemberCard key={m.name} m={m} />)}

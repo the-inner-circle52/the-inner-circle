@@ -78,6 +78,8 @@ export const members = [
   { role: 'CATALYST', name: 'Piyush Lalwani', photo: '/assets/members/piyush-lalwani.svg', focus: 'Partnerships · Growth · Network', bio: "Builds bridges the Circle doesn't have yet — partnerships, collaborations and the network effect behind the next project.", initials: 'PL' },
 ];
 
+export const mentors = [];
+
 export const journal = [
   {
     tag: 'NOTE / 001',
@@ -123,8 +125,9 @@ export const SECTIONS = [
   { id: 'pillars', label: 'PILLARS' },
   { id: 'projects', label: 'PROJECTS' },
   { id: 'people', label: 'PEOPLE' },
-  { id: 'doctrine', label: 'DOCTRINE' },
+  { id: 'mentors', label: 'MENTORS' },
   { id: 'circle', label: 'CIRCLE' },
+  { id: 'doctrine', label: 'DOCTRINE' },
   { id: 'journal', label: 'JOURNAL' },
   { id: 'entry', label: 'APPLY' },
 ];

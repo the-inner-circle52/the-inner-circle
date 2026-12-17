@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SECTIONS } from '../data.js';
 
-const NAV_LINKS = SECTIONS.filter((s) => ['home', 'manifesto', 'pillars', 'projects', 'people', 'journal'].includes(s.id));
+const NAV_LINKS = SECTIONS.filter((s) => ['home', 'manifesto', 'pillars', 'projects', 'people', 'mentors', 'journal'].includes(s.id));
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

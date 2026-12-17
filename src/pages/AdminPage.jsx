@@ -248,6 +248,14 @@ const FIELD_SETS = {
     { key: 'focus', label: 'Focus', type: 'text' },
     { key: 'bio', label: 'Bio', type: 'textarea' },
   ],
+  mentors: [
+    { key: 'role', label: 'Role', type: 'text' },
+    { key: 'name', label: 'Name', type: 'text' },
+    { key: 'initials', label: 'Initials', type: 'text' },
+    { key: 'photo', label: 'Photo', type: 'photo' },
+    { key: 'focus', label: 'Focus', type: 'text' },
+    { key: 'bio', label: 'Bio', type: 'textarea' },
+  ],
   projects: [
     { key: 'tag', label: 'Category', type: 'text' },
     { key: 'title', label: 'Title', type: 'text' },
@@ -448,7 +456,7 @@ function EditableTable({ kind }) {
                   <button type="button" disabled={saving || i === items.length - 1} onClick={() => moveItem(i, 1)} aria-label="Move down">↓</button>
                 </div>
                 <div className="admin-row-summary">
-                  {kind === 'members' && (
+                  {(kind === 'members' || kind === 'mentors') && (
                     it.photo
                       ? <img className="admin-row-thumb" src={it.photo} alt="" />
                       : <span className="admin-row-thumb admin-row-thumb-empty">{it.initials || '—'}</span>
@@ -557,6 +565,7 @@ function ManifestoEditor() {
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'members', label: 'Members' },
+  { id: 'mentors', label: 'Mentors' },
   { id: 'projects', label: 'Projects' },
   { id: 'journal', label: 'Journal' },
   { id: 'principles', label: 'Doctrine' },
@@ -572,16 +581,18 @@ export default function AdminPage() {
   const [publishError, setPublishError] = useState('');
 
   const [members] = useContentList('members');
+  const [mentors] = useContentList('mentors');
   const [projects] = useContentList('projects');
   const [journal] = useContentList('journal');
   const [principles] = useContentList('principles');
 
   const stats = useMemo(() => ([
     { label: 'Members', value: members.length },
+    { label: 'Mentors', value: mentors.length },
     { label: 'Projects', value: projects.length },
     { label: 'Journal notes', value: journal.length },
     { label: 'Doctrine principles', value: principles.length },
-  ]), [members, projects, journal, principles]);
+  ]), [members, mentors, projects, journal, principles]);
 
   if (!unlocked) return <Login onUnlock={() => setUnlocked(true)} />;
 
@@ -647,6 +658,7 @@ export default function AdminPage() {
           </div>
         )}
         {tab === 'members' && <EditableTable kind="members" />}
+        {tab === 'mentors' && <EditableTable kind="mentors" />}
         {tab === 'projects' && <EditableTable kind="projects" />}
         {tab === 'journal' && <EditableTable kind="journal" />}
         {tab === 'principles' && <EditableTable kind="principles" />}

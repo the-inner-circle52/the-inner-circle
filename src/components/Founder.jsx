@@ -7,6 +7,7 @@ const DRAG_THRESHOLD = 60; // px of horizontal drag before it counts as a swipe
 
 export default function Founder() {
   const [members] = useContentList('members');
+  const [mentors] = useContentList('mentors');
   const [slide, setSlide] = useState(0);
   const [copyRef, copyVisible] = useReveal();
   const [dragX, setDragX] = useState(0);
@@ -31,7 +32,16 @@ export default function Founder() {
       quote: m.bio,
       sub: m.focus,
     })),
-  ], [members]);
+    ...mentors.map((m, i) => ({
+      name: m.name,
+      role: m.role,
+      eyebrow: `MEET THE MENTORS · ${String(i + 1).padStart(2, '0')}`,
+      photo: m.photo,
+      initials: m.initials,
+      quote: m.bio,
+      sub: m.focus,
+    })),
+  ], [members, mentors]);
 
   useEffect(() => {
     setSlide((s) => (s >= slides.length ? 0 : s));

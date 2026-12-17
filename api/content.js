@@ -21,7 +21,7 @@ function supabaseHeaders(key) {
 
 function validContent(content) {
   return content && typeof content === 'object' && !Array.isArray(content)
-    && ['pillars', 'principles', 'members', 'journal', 'manifesto', 'projects']
+    && ['pillars', 'principles', 'members', 'mentors', 'journal', 'manifesto', 'projects']
       .every((key) => Array.isArray(content[key]));
 }
 
