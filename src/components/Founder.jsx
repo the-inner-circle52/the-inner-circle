@@ -37,7 +37,7 @@ export default function Founder() {
       role: m.role,
       eyebrow: `MEET THE MENTORS · ${String(i + 1).padStart(2, '0')}`,
       photo: m.photo,
-      initials: m.initials,
+      initials: m.initials || (m.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2),
       quote: m.bio,
       sub: m.focus,
     })),
@@ -120,7 +120,13 @@ export default function Founder() {
             ))}
           </h2>
           <p className="role">{cur.role}<br />THE INNER CIRCLE | GECA</p>
-          <div className="quote">{cur.quote}<br /><span>{cur.sub}</span></div>
+          {(cur.quote || cur.sub) && (
+            <div className="quote">
+              {cur.quote}
+              {cur.quote && cur.sub && <br />}
+              {cur.sub && <span>{cur.sub}</span>}
+            </div>
+          )}
         </div>
       </div>
 

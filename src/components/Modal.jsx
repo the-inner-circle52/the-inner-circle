@@ -29,7 +29,7 @@ export default function Modal() {
         <span className="modal-eyebrow">{data?.eyebrow}</span>
         <h3 id="modalTitle">{data?.title}</h3>
         {data?.subtitle && <p className="modal-subtitle">{data.subtitle}</p>}
-        <p className="modal-body">{data?.body}</p>
+        {data?.body && <p className="modal-body">{data.body}</p>}
       </div>
     </div>
   );

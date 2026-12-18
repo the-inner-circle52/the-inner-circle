@@ -25,7 +25,7 @@ function MemberCard({ m }) {
     >
       <span>{m.role}</span>
       <h3>{m.name}</h3>
-      <p>{m.focus}</p>
+      {m.focus && <p>{m.focus}</p>}
     </article>
   );
 }

@@ -249,12 +249,9 @@ const FIELD_SETS = {
     { key: 'bio', label: 'Bio', type: 'textarea' },
   ],
   mentors: [
-    { key: 'role', label: 'Role', type: 'text' },
     { key: 'name', label: 'Name', type: 'text' },
-    { key: 'initials', label: 'Initials', type: 'text' },
+    { key: 'role', label: 'Role', type: 'text' },
     { key: 'photo', label: 'Photo', type: 'photo' },
-    { key: 'focus', label: 'Focus', type: 'text' },
-    { key: 'bio', label: 'Bio', type: 'textarea' },
   ],
   projects: [
     { key: 'tag', label: 'Category', type: 'text' },
@@ -462,8 +459,8 @@ function EditableTable({ kind }) {
                       : <span className="admin-row-thumb admin-row-thumb-empty">{it.initials || '—'}</span>
                   )}
                   <span>
-                    <b>{it[fields[1]?.key] || it[fields[0]?.key]}</b>
-                    <small>{it[fields[0]?.key]}</small>
+                    <b>{it.name || it[fields[1]?.key] || it[fields[0]?.key]}</b>
+                    <small>{it.role || it[fields[0]?.key]}</small>
                   </span>
                 </div>
                 <div className="admin-row-actions">
