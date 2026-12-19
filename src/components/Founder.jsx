@@ -14,30 +14,21 @@ export default function Founder() {
   const dragState = useRef({ active: false, startX: 0 });
 
   const slides = useMemo(() => [
-    {
-      name: 'Aditya Sharma',
-      role: 'FOUNDER',
-      eyebrow: 'FOUNDER REVEAL',
-      photo: '/assets/aditya-portrait-clean.jpg',
-      initials: 'AS',
-      quote: "“People build what's next.”",
-      sub: "That's the circle.",
-    },
-    ...members.map((m, i) => ({
-      name: m.name,
-      role: m.role,
-      eyebrow: `MEET THE CIRCLE · ${String(i + 1).padStart(2, '0')}`,
-      photo: m.photo,
-      initials: m.initials,
-      quote: m.bio,
-      sub: m.focus,
-    })),
     ...mentors.map((m, i) => ({
       name: m.name,
       role: m.role,
       eyebrow: `MEET THE MENTORS · ${String(i + 1).padStart(2, '0')}`,
       photo: m.photo,
       initials: m.initials || (m.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2),
+      quote: m.bio,
+      sub: m.focus,
+    })),
+    ...members.map((m, i) => ({
+      name: m.name,
+      role: m.role,
+      eyebrow: `MEET THE CIRCLE · ${String(i + 1).padStart(2, '0')}`,
+      photo: m.photo,
+      initials: m.initials,
       quote: m.bio,
       sub: m.focus,
     })),
@@ -135,7 +126,7 @@ export default function Founder() {
       </div>
       <div className="founder-bottom">
         <span>A SELECTIVE COMMUNITY FOR BUILDERS, THINKERS AND DOERS.</span>
-        <span>{slide === 0 ? "FOUNDER'S ROOM / SEAT I" : `THE CIRCLE / SEAT ${String(slide + 1).padStart(2, '0')}`}</span>
+        <span>{`THE CIRCLE / SEAT ${String(slide + 1).padStart(2, '0')}`}</span>
       </div>
     </section>
   );

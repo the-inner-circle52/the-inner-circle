@@ -230,7 +230,7 @@ function PhotoField({ value, onChange }) {
           </button>
         )}
         <p className="admin-photo-note">
-          Background removed and replaced with the grayscale architectural backdrop from Aditya’s portrait.
+          Background removed and replaced with a neutral backdrop.
           The AI model downloads on first use.
         </p>
         {error && <small className="admin-photo-err" role="alert">{error}</small>}
